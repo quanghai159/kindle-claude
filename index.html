@@ -52,6 +52,11 @@ function ring(pct, cx, cy) {
   }
   return s;
 }
+// Tam giác ngoài vòng: phần thời gian của phiên đã trôi qua, để so với phần đã dùng.
+function marker(part, cx, cy) {
+  return '<path d="M0 -155l10 -17h-20z" transform="translate(' + cx + " " + cy + ") rotate(" +
+    (360 * Math.min(1, Math.max(0, part))).toFixed(1) + ')"/>';
+}
 function group(dy, s) { return '<g transform="translate(0 ' + dy + ')">' + s + "</g>"; }
 function draw() {
   var now = Date.now() / 1000;
@@ -62,7 +67,7 @@ function draw() {
   a = ring(w.pct, 186, 236) + big(w.pct, 186, 262, 96, "middle") + text(372, 126, 24, "Phiên 5 giờ", BOLD);
   if (w.reset) {
     n = Math.max(1, Math.floor((w.reset - now) / 60));
-    a += text(372, 196, 22, "Reset sau", MUTED) +
+    a += marker(1 - (w.reset - now) / 18000, 186, 236) + text(372, 196, 22, "Reset sau", MUTED) +
       text(372, 254, 60, Math.floor(n / 60) + ":" + pad(n % 60), BOLD) + text(372, 290, 22, "lúc " + hm(w.reset), MUTED);
   } else { a += text(372, 196, 20, w.note, MUTED); }
   a += badge(372, 318, w.pct);
